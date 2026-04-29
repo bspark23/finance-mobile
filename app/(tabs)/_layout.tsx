@@ -1,81 +1,76 @@
-import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStackNavigator } from '@react-navigation/stack';
-import IndexScreen from './index';
-import TransactionsScreen from './transactions';
-import BudgetsScreen from './budgets';
-import GoalsScreen from './goals';
-import ExploreScreen from './explore';
-import LoginScreen from './auth/LoginScreen';
-import SignUpScreen from './auth/SignUpScreen';
+import { Tabs } from 'expo-router';
 import { FontAwesome } from '@expo/vector-icons';
 import { Colors } from '@/constants/Colors';
+import { useApp } from '@/context/AppContext';
+import { Platform } from 'react-native';
 
-const Tab = createBottomTabNavigator();
-const Stack = createStackNavigator();
+export default function TabLayout() {
+  const { isDarkMode } = useApp();
+  const colors = isDarkMode ? Colors.dark : Colors.light;
 
-const TabNavigator = () => {
   return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        tabBarIcon: ({ color, size }) => {
-          let iconName: React.ComponentProps<typeof FontAwesome>['name'];
-
-          switch (route.name) {
-            case 'Explore':
-              iconName = 'search';
-              break;
-            case 'Index':
-              iconName = 'home';
-              break;
-            case 'Transactions':
-              iconName = 'money';
-              break;
-            case 'Budgets':
-              iconName = 'credit-card';
-              break;
-            case 'Goals':
-              iconName = 'star';
-              break;
-            default:
-              iconName = 'question';
-              break;
-          }
-
-          return <FontAwesome name={iconName} size={size} color={color} />;
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: colors.tabIconSelected,
+        tabBarInactiveTintColor: colors.tabIconDefault,
+        tabBarStyle: {
+          backgroundColor: colors.card,
+          borderTopWidth: 0,
+          elevation: 8,
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: -2 },
+          shadowOpacity: 0.1,
+          shadowRadius: 8,
+          height: Platform.OS === 'ios' ? 85 : 65,
+          paddingBottom: Platform.OS === 'ios' ? 25 : 10,
+          paddingTop: 10,
         },
         tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: 'bold',
+          fontSize: 11,
+          fontWeight: '600',
+          marginTop: -5,
         },
-        tabBarActiveTintColor: Colors.primary,
-        tabBarInactiveTintColor: Colors.inactive,
-        tabBarStyle: {
-          backgroundColor: Colors.background,
-          borderTopWidth: 0,
-          elevation: 2,
-          height: 60,
+        tabBarIconStyle: {
+          marginTop: 5,
         },
         headerShown: false,
-      })}
+      }}
     >
-      <Tab.Screen name="Index" component={IndexScreen} options={{ tabBarLabel: 'Home' }} />
-      <Tab.Screen name="Transactions" component={TransactionsScreen} options={{ tabBarLabel: 'Transactions' }} />
-      <Tab.Screen name="Budgets" component={BudgetsScreen} options={{ tabBarLabel: 'Budgets' }} />
-      <Tab.Screen name="Goals" component={GoalsScreen} options={{ tabBarLabel: 'Goals' }} />
-      <Tab.Screen name="Explore" component={ExploreScreen} options={{ tabBarLabel: 'Explore' }} />
-    </Tab.Navigator>
+      <Tabs.Screen
+        name="dashboard"
+        options={{
+          title: 'Home',
+          tabBarIcon: ({ color, size }) => <FontAwesome name="home" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="transactions"
+        options={{
+          title: 'Transactions',
+          tabBarIcon: ({ color, size }) => <FontAwesome name="exchange" size={22} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="budget"
+        options={{
+          title: 'Budget',
+          tabBarIcon: ({ color, size }) => <FontAwesome name="pie-chart" size={22} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="insights"
+        options={{
+          title: 'Insights',
+          tabBarIcon: ({ color, size }) => <FontAwesome name="bar-chart" size={22} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profile',
+          tabBarIcon: ({ color, size }) => <FontAwesome name="user" size={22} color={color} />,
+        }}
+      />
+    </Tabs>
   );
-};
-
-const Layout = () => {
-  return (
-    <Stack.Navigator>
-      <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="SignUp" component={SignUpScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="Main" component={TabNavigator} options={{ headerShown: false }} />
-    </Stack.Navigator>
-  );
-};
-
-export default Layout;
+}

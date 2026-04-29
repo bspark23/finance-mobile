@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Finance-Analyzer",
-    "slug": "Finance-Analyzer",
+    "name": "FinTrack Pro",
+    "slug": "fintrack-pro",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
